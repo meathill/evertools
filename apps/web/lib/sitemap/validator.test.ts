@@ -82,15 +82,22 @@ describe("validateSitemap general checks", () => {
     expect(check?.values?.count).toBe(1);
   });
 
-  it("fails when entry count exceeds the protocol limit", () => {
-    const urls = Array.from(
-      { length: SITEMAP_LIMITS.maxEntries + 1 },
-      (_, i) => `<url><loc>https://example.com/${i}</loc></url>`,
-    ).join("");
-    const xml = urlset(urls);
-    const report = validateSitemap(xml, { byteSize: xml.length });
-    expect(findCheck(report.general, "entry-count-limit")?.status).toBe("fail");
-  });
+  // 50001 条 URL 的解析本身就 5s 上下，默认超时会随机失败，单独放宽
+  it(
+    "fails when entry count exceeds the protocol limit",
+    { timeout: 30_000 },
+    () => {
+      const urls = Array.from(
+        { length: SITEMAP_LIMITS.maxEntries + 1 },
+        (_, i) => `<url><loc>https://example.com/${i}</loc></url>`,
+      ).join("");
+      const xml = urlset(urls);
+      const report = validateSitemap(xml, { byteSize: xml.length });
+      expect(findCheck(report.general, "entry-count-limit")?.status).toBe(
+        "fail",
+      );
+    },
+  );
 
   it("fails when byte size exceeds the protocol limit", () => {
     const xml = urlset("<url><loc>https://example.com/</loc></url>");

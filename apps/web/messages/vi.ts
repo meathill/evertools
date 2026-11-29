@@ -4,12 +4,12 @@ export const viMessages: LocaleContent = {
   metadata: {
     defaultTitle: "Công cụ ảnh, PDF & lập trình trực tuyến miễn phí",
     siteDescription:
-      "Meathill Tools cung cấp công cụ trực tuyến chạy ngay trong trình duyệt. Xử lý cục bộ, không cần tải lên, miễn phí.",
-    siteTitle: "Meathill Tools",
+      "Meathill Studio Tools cung cấp công cụ trực tuyến chạy ngay trong trình duyệt. Xử lý cục bộ, không cần tải lên, miễn phí.",
+    siteTitle: "Meathill Studio Tools",
   },
   header: {
     languageSwitcherLabel: "Ngôn ngữ",
-    localProcessing: "Xử lý cục bộ",
+    menuLabel: "Menu",
     nav: {
       home: "Trang chủ",
     },
@@ -28,7 +28,7 @@ export const viMessages: LocaleContent = {
   home: {
     metadata: {
       description:
-        "Meathill Tools cung cấp công cụ trực tuyến miễn phí ngay trong trình duyệt: chuyển đổi ảnh, đổi kích thước, sửa văn bản PDF và công cụ cho lập trình viên với xử lý cục bộ.",
+        "Meathill Studio Tools cung cấp công cụ trực tuyến miễn phí ngay trong trình duyệt: chuyển đổi ảnh, đổi kích thước, sửa văn bản PDF và công cụ cho lập trình viên với xử lý cục bộ.",
       keywords: [
         "công cụ trực tuyến",
         "chuyển đổi ảnh",
@@ -37,10 +37,10 @@ export const viMessages: LocaleContent = {
         "công cụ lập trình",
       ],
       title:
-        "Meathill Tools | Công cụ ảnh, PDF & lập trình trực tuyến miễn phí",
+        "Meathill Studio Tools | Công cụ ảnh, PDF & lập trình trực tuyến miễn phí",
     },
     structuredData: {
-      toolListName: "Danh sách công cụ Meathill Tools",
+      toolListName: "Danh sách công cụ Meathill Studio Tools",
     },
     hero: {
       badges: {

@@ -44,7 +44,7 @@ export default async function OpenGraphImage({
         }}
       >
         <div style={{ display: "flex", fontSize: 24, opacity: 0.7 }}>
-          Meathill Tools
+          Meathill Studio Tools
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div

@@ -4,12 +4,12 @@ export const esMessages: LocaleContent = {
   metadata: {
     defaultTitle: "Herramientas gratis de imagen, PDF y desarrollo online",
     siteDescription:
-      "Meathill Tools ofrece herramientas en línea que funcionan directamente en tu navegador. Procesamiento local, sin subidas, gratis.",
-    siteTitle: "Meathill Tools",
+      "Meathill Studio Tools ofrece herramientas en línea que funcionan directamente en tu navegador. Procesamiento local, sin subidas, gratis.",
+    siteTitle: "Meathill Studio Tools",
   },
   header: {
     languageSwitcherLabel: "Idioma",
-    localProcessing: "Procesamiento local",
+    menuLabel: "Menú",
     nav: {
       home: "Inicio",
     },
@@ -28,7 +28,7 @@ export const esMessages: LocaleContent = {
   home: {
     metadata: {
       description:
-        "Meathill Tools ofrece herramientas en línea gratuitas en el navegador: conversión y cambio de tamaño de imágenes, edición de texto PDF y herramientas para desarrollo con procesamiento local.",
+        "Meathill Studio Tools ofrece herramientas en línea gratuitas en el navegador: conversión y cambio de tamaño de imágenes, edición de texto PDF y herramientas para desarrollo con procesamiento local.",
       keywords: [
         "herramientas en línea",
         "convertidor de imágenes",
@@ -37,10 +37,10 @@ export const esMessages: LocaleContent = {
         "herramientas desarrollo",
       ],
       title:
-        "Meathill Tools | Herramientas gratis de imagen, PDF y desarrollo online",
+        "Meathill Studio Tools | Herramientas gratis de imagen, PDF y desarrollo",
     },
     structuredData: {
-      toolListName: "Lista de herramientas de Meathill Tools",
+      toolListName: "Lista de herramientas de Meathill Studio Tools",
     },
     hero: {
       badges: {

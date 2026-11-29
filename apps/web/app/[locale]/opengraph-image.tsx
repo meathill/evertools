@@ -53,7 +53,7 @@ export default async function OpenGraphImage({
               lineHeight: 1.1,
             }}
           >
-            Meathill Tools
+            Meathill Studio Tools
           </div>
           <div
             style={{

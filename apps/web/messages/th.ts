@@ -4,12 +4,12 @@ export const thMessages: LocaleContent = {
   metadata: {
     defaultTitle: "เครื่องมือรูปภาพ PDF และนักพัฒนาออนไลน์ฟรี",
     siteDescription:
-      "Meathill Tools ให้บริการเครื่องมือออนไลน์ที่ใช้งานได้ทันทีในเบราว์เซอร์ ประมวลผลในเครื่อง ไม่ต้องอัปโหลด ใช้ฟรี",
-    siteTitle: "Meathill Tools",
+      "Meathill Studio Tools ให้บริการเครื่องมือออนไลน์ที่ใช้งานได้ทันทีในเบราว์เซอร์ ประมวลผลในเครื่อง ไม่ต้องอัปโหลด ใช้ฟรี",
+    siteTitle: "Meathill Studio Tools",
   },
   header: {
     languageSwitcherLabel: "ภาษา",
-    localProcessing: "ประมวลผลในเครื่อง",
+    menuLabel: "เมนู",
     nav: {
       home: "หน้าแรก",
     },
@@ -27,7 +27,7 @@ export const thMessages: LocaleContent = {
   home: {
     metadata: {
       description:
-        "Meathill Tools ให้บริการเครื่องมือออนไลน์ฟรีในเบราว์เซอร์ แปลงรูปภาพ ปรับขนาด แก้ไขข้อความ PDF และเครื่องมือสำหรับนักพัฒนา โดยประมวลผลในเครื่อง",
+        "Meathill Studio Tools ให้บริการเครื่องมือออนไลน์ฟรีในเบราว์เซอร์ แปลงรูปภาพ ปรับขนาด แก้ไขข้อความ PDF และเครื่องมือสำหรับนักพัฒนา โดยประมวลผลในเครื่อง",
       keywords: [
         "เครื่องมือออนไลน์",
         "แปลงรูปภาพ",
@@ -35,10 +35,10 @@ export const thMessages: LocaleContent = {
         "แก้ไขข้อความ PDF",
         "เครื่องมือสำหรับนักพัฒนา",
       ],
-      title: "Meathill Tools｜เครื่องมือรูปภาพ PDF และนักพัฒนาออนไลน์ฟรี",
+      title: "Meathill Studio Tools｜เครื่องมือรูปภาพ PDF และนักพัฒนาออนไลน์ฟรี",
     },
     structuredData: {
-      toolListName: "รายการเครื่องมือ Meathill Tools",
+      toolListName: "รายการเครื่องมือ Meathill Studio Tools",
     },
     hero: {
       badges: {

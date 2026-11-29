@@ -2,12 +2,12 @@ export const zhMessages = {
   metadata: {
     defaultTitle: "免费在线图片、PDF 与开发者工具",
     siteDescription:
-      "Meathill Tools 提供可直接在浏览器中使用的在线工具，支持本地处理、无需上传、免费使用。",
-    siteTitle: "Meathill Tools",
+      "Meathill Studio Tools 提供可直接在浏览器中使用的在线工具，支持本地处理、无需上传、免费使用。",
+    siteTitle: "Meathill Studio Tools",
   },
   header: {
     languageSwitcherLabel: "语言",
-    localProcessing: "本地处理",
+    menuLabel: "菜单",
     nav: {
       home: "首页",
     },
@@ -25,7 +25,7 @@ export const zhMessages = {
   home: {
     metadata: {
       description:
-        "Meathill Tools 提供打开即可用的免费在线工具：图片格式转换与尺寸调整、PDF 文本编辑，以及 JSON、Markdown 等开发者工具，全程在浏览器本地处理。",
+        "Meathill Studio Tools 提供打开即可用的免费在线工具：图片格式转换与尺寸调整、PDF 文本编辑，以及 JSON、Markdown 等开发者工具，全程在浏览器本地处理。",
       keywords: [
         "在线工具",
         "图片格式转换",
@@ -33,10 +33,10 @@ export const zhMessages = {
         "PDF 文本编辑",
         "开发者工具",
       ],
-      title: "Meathill Tools｜免费在线图片、PDF 与开发者工具",
+      title: "Meathill Studio Tools｜免费在线图片、PDF 与开发者工具",
     },
     structuredData: {
-      toolListName: "Meathill Tools 工具列表",
+      toolListName: "Meathill Studio Tools 工具列表",
     },
     hero: {
       badges: {

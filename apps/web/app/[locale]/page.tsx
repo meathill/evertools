@@ -39,7 +39,7 @@ export async function generateMetadata({
     },
     description,
     keywords: [...content.home.metadata.keywords],
-    // 首页标题自带品牌，用 absolute 避免被 layout 的 `%s | Meathill Tools` 模板重复追加后缀。
+    // 首页标题自带品牌，用 absolute 避免被 layout 的 `%s | Meathill Studio Tools` 模板重复追加后缀。
     title: {
       absolute: title,
     },

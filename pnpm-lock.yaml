@@ -47,11 +47,11 @@ importers:
         specifier: ^18.0.5
         version: 18.0.5
       meathill-brand:
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.2.1
+        version: 0.2.1
       meathill-brand-react:
         specifier: ^0.2.0
-        version: 0.2.0(meathill-brand@0.2.0)(react@19.2.4)
+        version: 0.2.0(meathill-brand@0.2.1)(react@19.2.4)
       next:
         specifier: ^16.3.4
         version: 16.3.4(@types/node@20.19.41)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -420,6 +420,10 @@ packages:
 
   '@babel/helper-validator-identifier@7.29.7':
     resolution: {integrity: sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/runtime@7.29.16':
+    resolution: {integrity: sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ==}
     engines: {node: '>=6.9.0'}
 
   '@babel/runtime@7.29.2':
@@ -3054,8 +3058,8 @@ packages:
       meathill-brand: ^0.2.0
       react: '>=18'
 
-  meathill-brand@0.2.0:
-    resolution: {integrity: sha512-yV8OUeZkPinPn/fqrMGQdqncq6q8l09XX0/k7wVpnMV9a0y2hBwnaGR1hOoCaJCcDwIaiPD1Paiz9GRV039glQ==}
+  meathill-brand@0.2.1:
+    resolution: {integrity: sha512-Jcqtv9//sOc6Hkp7KgQvu5lQJCdpA5VaPvJiAZPQacdhYRMUS24yR/42NpbxkjUpKbx0VXyUX520bR+UV4cA3g==}
 
   media-typer@1.1.0:
     resolution: {integrity: sha512-aisnrDP4GNe06UcKFnV5bfMNPBUw4jsLGaWwWfnH3v02GnBuXX2MCVn5RbrWo0j3pczUilYblq7fQ7Nw2t5XKw==}
@@ -4582,6 +4586,8 @@ snapshots:
 
   '@babel/helper-validator-identifier@7.29.7': {}
 
+  '@babel/runtime@7.29.16': {}
+
   '@babel/runtime@7.29.2': {}
 
   '@base-ui/react@1.4.1(@date-fns/tz@1.4.1)(@types/react@19.2.14)(date-fns@4.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
@@ -5903,7 +5909,7 @@ snapshots:
   '@testing-library/dom@10.4.1':
     dependencies:
       '@babel/code-frame': 7.29.7
-      '@babel/runtime': 7.29.2
+      '@babel/runtime': 7.29.16
       '@types/aria-query': 5.0.4
       aria-query: 5.3.0
       dom-accessibility-api: 0.5.16
@@ -6738,12 +6744,12 @@ snapshots:
 
   mdn-data@2.27.1: {}
 
-  meathill-brand-react@0.2.0(meathill-brand@0.2.0)(react@19.2.4):
+  meathill-brand-react@0.2.0(meathill-brand@0.2.1)(react@19.2.4):
     dependencies:
-      meathill-brand: 0.2.0
+      meathill-brand: 0.2.1
       react: 19.2.4
 
-  meathill-brand@0.2.0: {}
+  meathill-brand@0.2.1: {}
 
   media-typer@1.1.0: {}
 

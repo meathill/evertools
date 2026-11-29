@@ -1,4 +1,4 @@
-# Meathill Tools Design System
+# Meathill Studio Tools Design System
 
 ## Theme
 
@@ -42,7 +42,8 @@
 
 - Brand Header：Meathill Studio、当前产品、站点切换和产品自己的操作区。
 - Brand Footer：产品说明、Meathill LLC 法律声明、最多 6 个同组入口和全部产品。
-- Breadcrumb：`Meathill Studio > Meathill Tools > 当前页面`，视觉结构与 JSON-LD 一致。
+- Breadcrumb：`Meathill Studio > <当前产品> > 当前页面`，产品名与站点切换都取自 meathill-brand 目录
+  （`evertools` 条目已改名 Meathill Studio Tools，见 meathill-brand 0.2.1），视觉结构与 JSON-LD 一致。
 - 工作区组件继续复用现有 Base UI 体系，不因品牌统一重新发明控件。
 
 ## Motion and Accessibility

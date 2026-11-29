@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card";
 import { ADSENSE_SLOTS } from "@/lib/ads";
 import type { ToolFaq } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
 type ScenarioRow = {
   icon: LucideIcon;
@@ -75,12 +76,15 @@ export function ToolPageLayout({
       <section className="relative overflow-hidden border-b border-rule">
         <div className="absolute inset-0 bg-sun" />
         <div className="absolute inset-0 bg-grid opacity-50" />
-        <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:py-18">
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:py-18">
           <div className="space-y-5">
-            <BrandBreadcrumb
-              currentSiteId="evertools"
-              items={[{ label: title }]}
-            />
+            {/* 移动端首屏要留给工具，面包屑与 header 的产品切换重复，小屏隐藏 */}
+            <div className="hidden sm:block">
+              <BrandBreadcrumb
+                currentSiteId="evertools"
+                items={[{ label: title }]}
+              />
+            </div>
             <div className="flex flex-wrap gap-2">
               <Badge variant="yellow">{badges[0]}</Badge>
               <Badge variant="info">{badges[1]}</Badge>
@@ -97,28 +101,15 @@ export function ToolPageLayout({
             </div>
           </div>
 
-          <Card className="border-2 border-ink shadow-press-ink">
-            <CardHeader className="border-b border-rule bg-paper-deep/50">
-              <CardTitle>{scenarios.title}</CardTitle>
-              <CardDescription>{scenarios.description}</CardDescription>
-            </CardHeader>
-            <CardPanel className="space-y-4 text-sm text-ink-soft leading-relaxed">
-              {scenarios.rows.map((row) => {
-                const Icon = row.icon;
-                return (
-                  <div className="flex gap-3" key={row.text}>
-                    <Icon className="mt-0.5 size-4.5 shrink-0 text-yellow-deep" />
-                    <p>{row.text}</p>
-                  </div>
-                );
-              })}
-            </CardPanel>
-          </Card>
+          {/* 见下方 lg:hidden 的同一张卡：移动端场景卡要排在工具之后，
+            这里只负责桌面双列。两份同一份 props，别合并成一份。 */}
+          <ScenariosCard className="hidden lg:flex" scenarios={scenarios} />
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
         {children}
+        <ScenariosCard className="mt-10 lg:hidden" scenarios={scenarios} />
         <AdSenseUnit slotId={ADSENSE_SLOTS.toolBelow} />
       </section>
 
@@ -184,6 +175,38 @@ type ContentCardProps = {
   ordered?: boolean;
   title: string;
 };
+
+type ScenariosCardProps = {
+  className?: string;
+  scenarios: ToolPageLayoutProps["scenarios"];
+};
+
+/**
+ * 场景卡在页面里出现两次：桌面端在 hero 右列，移动端在工具之后
+ * （移动端首屏必须让出位置给工具，见 issue #9）。
+ * 两处共用同一份渲染，靠 className 做断点显隐。
+ */
+function ScenariosCard({ className, scenarios }: ScenariosCardProps) {
+  return (
+    <Card className={cn("border-2 border-ink shadow-press-ink", className)}>
+      <CardHeader className="border-b border-rule bg-paper-deep/50">
+        <CardTitle>{scenarios.title}</CardTitle>
+        <CardDescription>{scenarios.description}</CardDescription>
+      </CardHeader>
+      <CardPanel className="space-y-4 text-sm text-ink-soft leading-relaxed">
+        {scenarios.rows.map((row) => {
+          const Icon = row.icon;
+          return (
+            <div className="flex gap-3" key={row.text}>
+              <Icon className="mt-0.5 size-4.5 shrink-0 text-yellow-deep" />
+              <p>{row.text}</p>
+            </div>
+          );
+        })}
+      </CardPanel>
+    </Card>
+  );
+}
 
 function ContentCard({
   description,

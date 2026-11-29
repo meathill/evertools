@@ -4,12 +4,12 @@ export const enMessages: LocaleContent = {
   metadata: {
     defaultTitle: "Free Online Image, PDF & Developer Tools",
     siteDescription:
-      "Meathill Tools offers online tools that run directly in your browser. Local processing, no uploads, free to use.",
-    siteTitle: "Meathill Tools",
+      "Meathill Studio Tools offers online tools that run directly in your browser. Local processing, no uploads, free to use.",
+    siteTitle: "Meathill Studio Tools",
   },
   header: {
     languageSwitcherLabel: "Language",
-    localProcessing: "Local processing",
+    menuLabel: "Menu",
     nav: {
       home: "Home",
     },
@@ -28,7 +28,7 @@ export const enMessages: LocaleContent = {
   home: {
     metadata: {
       description:
-        "Meathill Tools offers free online tools right in the browser: image conversion and resizing, PDF text editing, plus JSON, Markdown and other developer tools with local processing.",
+        "Meathill Studio Tools offers free online tools right in the browser: image conversion and resizing, PDF text editing, plus JSON, Markdown and other developer tools with local processing.",
       keywords: [
         "online tools",
         "image converter",
@@ -36,10 +36,10 @@ export const enMessages: LocaleContent = {
         "pdf text editor",
         "developer tools",
       ],
-      title: "Meathill Tools | Free Online Image, PDF & Developer Tools",
+      title: "Meathill Studio Tools | Free Online Image, PDF & Developer Tools",
     },
     structuredData: {
-      toolListName: "Meathill Tools list",
+      toolListName: "Meathill Studio Tools list",
     },
     hero: {
       badges: {

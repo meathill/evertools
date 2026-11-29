@@ -4,12 +4,12 @@ export const jaMessages: LocaleContent = {
   metadata: {
     defaultTitle: "無料の画像・PDF・開発者向けオンラインツール",
     siteDescription:
-      "Meathill Tools はブラウザでそのまま使えるオンラインツールを提供します。ローカル処理、アップロード不要、無料で利用可能。",
-    siteTitle: "Meathill Tools",
+      "Meathill Studio Tools はブラウザでそのまま使えるオンラインツールを提供します。ローカル処理、アップロード不要、無料で利用可能。",
+    siteTitle: "Meathill Studio Tools",
   },
   header: {
     languageSwitcherLabel: "言語",
-    localProcessing: "ローカル処理",
+    menuLabel: "メニュー",
     nav: {
       home: "ホーム",
     },
@@ -28,7 +28,7 @@ export const jaMessages: LocaleContent = {
   home: {
     metadata: {
       description:
-        "Meathill Tools はブラウザでそのまま使える無料オンラインツールです。画像形式変換・リサイズ、PDF テキスト編集、JSON・Markdown などの開発者向けツールをローカル処理で提供。",
+        "Meathill Studio Tools はブラウザでそのまま使える無料オンラインツールです。画像形式変換・リサイズ、PDF テキスト編集、JSON・Markdown などの開発者向けツールをローカル処理で提供。",
       keywords: [
         "オンラインツール",
         "画像変換",
@@ -36,10 +36,11 @@ export const jaMessages: LocaleContent = {
         "PDF テキスト編集",
         "開発者ツール",
       ],
-      title: "Meathill Tools｜無料の画像・PDF・開発者向けオンラインツール",
+      title:
+        "Meathill Studio Tools｜無料の画像・PDF・開発者向けオンラインツール",
     },
     structuredData: {
-      toolListName: "Meathill Tools 一覧",
+      toolListName: "Meathill Studio Tools 一覧",
     },
     hero: {
       badges: {

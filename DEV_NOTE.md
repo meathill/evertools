@@ -351,7 +351,7 @@ OpenNext 部署在 Workers，静态资源与运行时响应的缓存策略分三
 
 ## 首页 SEO title 品牌规则（issue #4）
 
-- 品牌统一为 **Meathill Tools**，`EverTools` 不再出现在用户可见文案中。
+- 品牌统一为 **Meathill Studio Tools**，`EverTools` 不再出现在用户可见文案中。
 - title 以品牌开头、≤75 字符（SERP 截断线）、与 H1 分工：title 承担品牌 + 主要工具意图，
   H1 承担价值主张；layout 的 `defaultTitle` 不含品牌，避免 `name | defaultTitle` 重复拼接。
 - 回归护栏在 `lib/home-metadata.test.ts`（7 locale 全覆盖 + 无残留 EverTools 断言）。
@@ -363,3 +363,38 @@ OpenNext 部署在 Workers，静态资源与运行时响应的缓存策略分三
  （上游 `opennextjs-cloudflare#1348` 未合并前保持关闭），全站 `Link` 加 `prefetch={false}`。
 - `wrangler.jsonc` 里 `observability.enabled = false`，停止日志额度消耗。
   这两处都是成本开关，改动前先确认 Worker 请求量/日志账单的影响。
+
+## 工具页移动端首屏：工具必须排在场景卡之前（issue #9）
+
+- **场景卡的桌面/移动位置是两套 DOM**。hero 与工具区是两个 section，HTML 顺序没法用 CSS
+  `order` 跨 section 调整，所以 `ToolPageLayout` 用 `ScenariosCard` 渲染两份同一 props 的卡：
+  hero 里那份 `hidden lg:flex`，工具区那份 `mt-10 lg:hidden`。别为了「去重」合并回一份，
+  否则 390×844 首屏又只剩 hero 文案 + 场景卡，工具被挤到 y≈878（issue #9 的原始现象）。
+- **移动端首屏预算**：390×844 下 header 57、hero（badges+H1+描述）约 273、工具区 padding 40。
+  2026-11 实测把 `chinese-converter` 的输入框从 y≈1070 拉到 y≈562。
+  - 面包屑在 `<sm` 隐藏（header 里已有产品切换，省 44px）；hero 竖向 padding 移动端 `py-10`。
+  - header 从 125 降到 57：品牌合成单行、徽标删除、三个控件进汉堡菜单（见下节）。
+- **验收口径**：输入区（或上传区）< 844，全站 70 个 locale×工具组合已全部达标（最差 787）。
+- 回归护栏：`components/tool-page/tool-page-layout.test.ts` 断言两份卡的 DOM 顺序与断点显隐。
+
+## 移动端 header：单行品牌 + 汉堡菜单
+
+- 原来 390 宽下 header 是两排：studio 小字 + 产品名 + 「本地处理」徽标挤一列，三个控件换行到第二行，
+  合计 125px——比整屏的 1/7 还多，直接吃掉工具的首屏位置。
+- 现在：品牌单行 `Meathill Studio Tools`，`<md` 时产品网络 / 语言 / 主题收进右侧汉堡的 Popover
+  （`components/site-header.tsx`），`≥md` 平铺。默认语言 `zh` 的路径不带前缀，验收要用
+  `/tools/<slug>` 而不是 `/zh/tools/<slug>`（后者 307）。
+- 品牌名全站统一为 `Meathill Studio Tools`（2026-11 决定）：`siteConfig.name`、`siteTitle`、
+  首页 title/description、结构化数据里的工具列表名、12 个 OG 图、header 全部一致。
+  更长带来两个约束：es/pt 的首屏 title 已删掉 `online` 才压进 75 字符；面包屑和产品网络的
+  站点名来自 meathill-brand 的清单，已在 brand 仓库把 evertools 条目改名并发布 0.2.1
+  （本站依赖 ^0.2.1），再改品牌名要两个仓库一起动。
+- **「本地处理」徽标不要再加回 header**：hero badges 里已有「浏览器本地处理」。
+  i18n 的 `header.localProcessing` 已换成 `header.menuLabel`（汉堡的 aria-label）。
+- **base-ui 1.4.1 的坑**：受控 Popover（传 `open` + `onOpenChange`）必须把同一个 id 同时给
+  `Popover` 的 `triggerId` 和 `PopoverTrigger` 的 `id`，否则点击完全没反应、也不报错。
+- **dev 下点不开任何东西的真凶**是 `next.config.ts` 的 `allowedDevOrigins`：Next 16 只信任启动时
+  打印的 origin（`localhost`），用 `127.0.0.1` 打开时 `/_next/*` 的 dev 资源被判跨源，
+  服务端日志只有一行 `Blocked cross-origin request`，客户端表现为 HMR websocket 握手失败、
+  整页不水合。已把 `127.0.0.1` 加进白名单；再遇到「页面正常但点不动」，先看 dev server 日志。
+- 回归护栏：`components/site-header.test.ts`（单行品牌、无徽标、`md:` 断点显隐）。
