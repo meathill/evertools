@@ -234,11 +234,16 @@ worker 文件由 `pnpm copy:pdf-worker` 拷到 `public/pdf/`，`dev` / `build` �
 
 ## 简繁转换（`lib/chinese-converter.ts` + `/tools/chinese-converter`）
 
-- **转换引擎选 `opencc-js`**：纯 JS 实现，无需 WASM，MIT + Apache-2.0 双协议。词典数据体积不小
-  （单方向未压缩约 1MB），走**动态 `import("opencc-js")` 懒加载**——本地依赖走 bundler 自动分包，
-  不是 qpdf 那种 CDN 方案（opencc-js 是纯 JS，Next.js/Turbopack 能直接对动态 import 分包，没有
-  WASM 那样需要外部托管的理由）。`getConverter()` 按 `from:to` 缓存已构建的 converter，避免每次
-  转换都重新加载词典。
+- **转换引擎选 `opencc-js`**：纯 JS 实现，无需 WASM，MIT + Apache-2.0 双协议。本地依赖走 bundler
+  自动分包，不是 qpdf 那种 CDN 方案（opencc-js 是纯 JS，Next.js/Turbopack 能直接对动态 import
+  分包，没有 WASM 那样需要外部托管的理由）。
+- **按方向拆两个动态 import，不要用包根路径**：`opencc-js/cn2t`（cn→繁，未压缩 1.09MB /
+  传输约 0.45MB）与 `opencc-js/t2cn`（繁→cn，未压缩 0.10MB / 传输约 0.05MB）。包根
+  `opencc-js` 是 full 包（未压缩 1.18MB / 传输约 0.49MB），两个方向打进同一分包，繁→简会白下
+  约 9 倍体积。体积主体是 STPhrases（49K 条词组，约 1MB），无法裁剪；两个方向都用过的用户
+  总下载量与 full 包持平。
+- **`getConverter()` 缓存的是构建 Promise**：按 `from:to` 缓存，并发调用合并成一次构建；失败时
+  移除缓存，下次可重试。
 - **务必用顶层 `Converter({from,to})`，不要用 `opencc-js/core`+`opencc-js/preset` 手搓**：
   官方 README 建议树摇用法（`import * as OpenCC from "opencc-js/core"` 手动拼
   `ConverterFactory(...)`），但实测发现地区变体（`twp`/`hkp`）的高质量转换依赖内部
@@ -246,7 +251,20 @@ worker 文件由 `pnpm copy:pdf-worker` 拷到 `public/pdf/`，`dev` / `build` �
   导出的 `from`/`to` 只是原始字典分片，**不含 `configs`**，手搓等于重新实现分词逻辑，容易在
   地区惯用词转换上出细节偏差。顶层 `Converter()` 内部按 `{from,to}` 自动映射到正确的具名
   config（如 `cn→twp` 映射到 `s2twp`，`twp→cn` 映射到 `tw2sp`）并应用完整的
-  normalization/segmentation/conversion 链，正确性优先于分包体积，就用它。
+  normalization/segmentation/conversion 链，正确性优先于分包体积，就用它。方向子路径包
+  （`opencc-js/cn2t`、`opencc-js/t2cn`）同样导出顶层 `Converter()`，configs 齐全，符合这条原则。
+- **首次加载用「挂载即预取」而不是纯懒加载（issue #10）**：词典只在用户输入后才加载时，4G
+  移动端首次转换要等 3–5s。现在客户端组件挂载后立即 `preloadChineseConverter()`（`useEffect`
+  在首屏绘制后执行），方向/地区切换同样预取，输入区 `onFocus`/`onPointerDown` 立即加载；
+  `navigator.connection.saveData` 为 true 时跳过主动预取。**不要用 `requestIdleCallback` 调度
+  预取**：实测 4 倍 CPU 降速的手机上主线程一直忙，idle 回调每次都是 1.2s 超时才触发，等于凭空
+  多等 1.2s；立即预取（低优先级 async script）不影响 LCP。4G 模拟实测首转等待：立即输入
+  5.2s→2.7s，停顿 2s 后输入 3.0s→0.9–2.0s，LCP 1.85s 级别不变。
+- **加载态文案带体积提示**：`DICTIONARY_SIZE_HINT` 按方向给近似传输体积（0.5MB / 50KB），
+  7 语言文案里用 `{size}` 占位符，说明是一次性下载、之后走缓存。
+- **预取期间显示「词典准备中…」状态芯片**：放在工具栏右侧 select 的左边，用 `absolute right-full`
+  定位、不进文档流——芯片出现/消失不挤动 select，实测 CLS 从 0.0078 回到 0。芯片用
+  `role="status"` + `aria-live="polite"`，Spinner 加 `aria-hidden` 避免重复播报。
 - **方向+地区 → locale 对照**：`cn`（简体）↔ `t`（标准繁体，OpenCC 中间形式）/ `twp`（台湾正体，
   含地区惯用词）/ `hkp`（港澳繁体，含地区惯用词）。`t` 不建议作为最终展示用的"任意繁体"，但作为
   "不带地区倾向的标准繁体"选项对用户是合理的。

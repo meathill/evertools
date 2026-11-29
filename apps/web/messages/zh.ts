@@ -1816,7 +1816,9 @@ export const zhMessages = {
       },
       status: {
         characters: "{count} 字符",
-        converting: "首次转换需要加载词典，请稍候…",
+        converting:
+          "正在下载词典（约 {size}），首次使用后会被缓存，后续转换无需等待…",
+        preparing: "词典准备中…",
       },
       toolbar: {
         copied: "已复制",

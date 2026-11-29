@@ -1847,7 +1847,9 @@ export const thMessages: LocaleContent = {
       },
       status: {
         characters: "{count} ตัวอักษร",
-        converting: "กำลังโหลดพจนานุกรมสำหรับการแปลงครั้งแรก…",
+        converting:
+          "กำลังดาวน์โหลดพจนานุกรม (ประมาณ {size}) หลังจากโหลดครั้งแรกจะถูกแคชไว้ ทำให้ครั้งต่อไปไม่ต้องรอ…",
+        preparing: "กำลังเตรียมพจนานุกรม…",
       },
       toolbar: {
         copied: "คัดลอกแล้ว",

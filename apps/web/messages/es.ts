@@ -1942,7 +1942,9 @@ export const esMessages: LocaleContent = {
       },
       status: {
         characters: "{count} caracteres",
-        converting: "Cargando el diccionario para la primera conversión…",
+        converting:
+          "Descargando el diccionario (unos {size}). Quedará en caché tras la primera carga, así que las siguientes conversiones serán inmediatas…",
+        preparing: "Preparando diccionario…",
       },
       toolbar: {
         copied: "Copiado",

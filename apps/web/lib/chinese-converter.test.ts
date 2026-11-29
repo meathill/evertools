@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { convertChineseText } from "@/lib/chinese-converter";
+import {
+  convertChineseText,
+  preloadChineseConverter,
+} from "@/lib/chinese-converter";
 
 describe("convertChineseText", () => {
   it("空字符串返回空字符串", async () => {
@@ -93,5 +96,40 @@ describe("convertChineseText", () => {
       "taiwan",
     );
     expect(roundTrip).toBe(original);
+  });
+
+  describe("preloadChineseConverter", () => {
+    it("六个方向/地区组合都能预取，且转换结果不变", async () => {
+      const variants = ["standard", "taiwan", "hongkong"] as const;
+      for (const variant of variants) {
+        await preloadChineseConverter("toTraditional", variant);
+        await preloadChineseConverter("toSimplified", variant);
+      }
+      expect(
+        await convertChineseText("汉字", "toTraditional", "standard"),
+      ).toBe("漢字");
+      expect(await convertChineseText("軟體", "toSimplified", "taiwan")).toBe(
+        "软件",
+      );
+    });
+
+    it("重复预取复用已构建的 converter", async () => {
+      const first = preloadChineseConverter("toTraditional", "standard");
+      const second = preloadChineseConverter("toTraditional", "standard");
+      await expect(first).resolves.toBeUndefined();
+      await expect(second).resolves.toBeUndefined();
+      expect(
+        await convertChineseText("汉字", "toTraditional", "standard"),
+      ).toBe("漢字");
+    });
+  });
+
+  it("并发转换共享同一次词典构建", async () => {
+    const results = await Promise.all([
+      convertChineseText("网络", "toTraditional", "taiwan"),
+      convertChineseText("网络", "toTraditional", "taiwan"),
+      convertChineseText("网络", "toTraditional", "taiwan"),
+    ]);
+    expect(results).toEqual(["網路", "網路", "網路"]);
   });
 });

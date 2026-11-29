@@ -1920,7 +1920,9 @@ export const enMessages: LocaleContent = {
       },
       status: {
         characters: "{count} characters",
-        converting: "Loading the dictionary for the first conversion…",
+        converting:
+          "Downloading the dictionary (about {size}). It is cached after this first load, so later conversions start instantly…",
+        preparing: "Preparing dictionary…",
       },
       toolbar: {
         copied: "Copied",

@@ -1938,7 +1938,9 @@ export const ptMessages: LocaleContent = {
       },
       status: {
         characters: "{count} caracteres",
-        converting: "Carregando o dicionário para a primeira conversão…",
+        converting:
+          "Baixando o dicionário (cerca de {size}). Ele fica em cache após o primeiro carregamento, então as próximas conversões são imediatas…",
+        preparing: "Preparando dicionário…",
       },
       toolbar: {
         copied: "Copiado",

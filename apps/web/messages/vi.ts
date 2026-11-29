@@ -1912,7 +1912,9 @@ export const viMessages: LocaleContent = {
       },
       status: {
         characters: "{count} ký tự",
-        converting: "Đang tải từ điển cho lần chuyển đổi đầu tiên…",
+        converting:
+          "Đang tải từ điển (khoảng {size}). Sau lần đầu, từ điển được lưu trong bộ nhớ đệm nên các lần sau không phải chờ…",
+        preparing: "Đang chuẩn bị từ điển…",
       },
       toolbar: {
         copied: "Đã sao chép",

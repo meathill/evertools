@@ -23,6 +23,8 @@ import {
   type ChineseVariant,
   type ConversionDirection,
   convertChineseText,
+  DICTIONARY_SIZE_HINT,
+  preloadChineseConverter,
 } from "@/lib/chinese-converter";
 import type { LocaleContent } from "@/messages/types";
 
@@ -32,6 +34,20 @@ const DIRECTIONS: readonly ConversionDirection[] = [
   "toSimplified",
 ];
 const VARIANTS: readonly ChineseVariant[] = ["standard", "taiwan", "hongkong"];
+
+type NetworkInformationLike = {
+  saveData?: boolean;
+};
+
+// 词典分包较大（简→繁约 0.5MB），省流量模式下不主动预取，等用户输入时再加载。
+function shouldSkipPrefetch(): boolean {
+  const connection = (
+    navigator as Navigator & {
+      connection?: NetworkInformationLike;
+    }
+  ).connection;
+  return connection?.saveData === true;
+}
 
 type ChineseConverterClientProps = {
   content: LocaleContent["chineseConverter"];
@@ -47,10 +63,34 @@ export function ChineseConverterClient({
   const [variant, setVariant] = useState<ChineseVariant>("standard");
   const [output, setOutput] = useState<string | null>("");
   const [isConverting, setIsConverting] = useState(false);
+  const [isDictionaryLoading, setIsDictionaryLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const deferredInput = useDeferredValue(input);
   const trimmedInput = deferredInput.trim();
+
+  // 词典首次加载要下载分包并构建 Trie：挂载后立即预取当前方向（useEffect 在首屏绘制后执行），
+  // 切换方向/地区时同样的预取会自动命中缓存；并发调用会合并到同一次构建。
+  useEffect(() => {
+    if (shouldSkipPrefetch()) {
+      setIsDictionaryLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setIsDictionaryLoading(true);
+    preloadChineseConverter(direction, variant)
+      .catch(() => {
+        // 预取失败不提示，真正转换时会重新加载并走错误态
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setIsDictionaryLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [direction, variant]);
 
   // opencc-js 首次调用才动态加载词典，之后 convertChineseText 内部按 from:to 缓存
   // converter，几乎同步返回；用 cancelled 防止旧请求在新请求之后返回时覆盖结果。
@@ -83,6 +123,13 @@ export function ChineseConverterClient({
   function handleClear() {
     setInput("");
     setCopied(false);
+  }
+
+  // 指针按下/聚焦即视为使用意图：预取尚未启动（如省流量模式）或需要换方向时立刻补上。
+  function handleInputIntent() {
+    preloadChineseConverter(direction, variant).catch(() => {
+      // 失败时真正转换会重新加载并展示错误态
+    });
   }
 
   function handleSwap() {
@@ -131,21 +178,34 @@ export function ChineseConverterClient({
           {t.toolbar.swap}
         </Button>
         <div className="ml-auto">
-          <Select
-            onValueChange={(value) => setVariant(value as ChineseVariant)}
-            value={variant}
-          >
-            <SelectTrigger aria-label={t.variant.label} size="sm">
-              <SelectValue>{t.variant[variant]}</SelectValue>
-            </SelectTrigger>
-            <SelectPopup>
-              {VARIANTS.map((item) => (
-                <SelectItem key={item} value={item}>
-                  {t.variant[item]}
-                </SelectItem>
-              ))}
-            </SelectPopup>
-          </Select>
+          {/* 状态芯片绝对定位在 select 左侧，不参与布局：出现/消失不会挤动 select（避免 CLS）。 */}
+          <div className="relative">
+            {isDictionaryLoading ? (
+              <span
+                aria-live="polite"
+                className="absolute top-1/2 right-full mr-3 flex -translate-y-1/2 items-center gap-1.5 whitespace-nowrap text-mute text-xs"
+                role="status"
+              >
+                <Spinner aria-hidden={true} className="size-3.5" />
+                {t.status.preparing}
+              </span>
+            ) : null}
+            <Select
+              onValueChange={(value) => setVariant(value as ChineseVariant)}
+              value={variant}
+            >
+              <SelectTrigger aria-label={t.variant.label} size="sm">
+                <SelectValue>{t.variant[variant]}</SelectValue>
+              </SelectTrigger>
+              <SelectPopup>
+                {VARIANTS.map((item) => (
+                  <SelectItem key={item} value={item}>
+                    {t.variant[item]}
+                  </SelectItem>
+                ))}
+              </SelectPopup>
+            </Select>
+          </div>
         </div>
       </div>
 
@@ -167,6 +227,8 @@ export function ChineseConverterClient({
             <Textarea
               className="text-sm leading-relaxed [&_textarea]:max-h-[34rem] [&_textarea]:min-h-[26rem]"
               onChange={(event) => setInput(event.target.value)}
+              onFocus={handleInputIntent}
+              onPointerDown={handleInputIntent}
               placeholder={t.input.placeholder}
               spellCheck={false}
               value={input}
@@ -204,9 +266,14 @@ export function ChineseConverterClient({
                 {t.error}
               </div>
             ) : isFirstLoad ? (
-              <div className="flex min-h-[24rem] flex-col items-center justify-center gap-3 text-center text-mute">
+              <div className="flex min-h-[24rem] flex-col items-center justify-center gap-3 px-6 text-center text-mute">
                 <Spinner className="size-6" />
-                <p className="text-sm">{t.status.converting}</p>
+                <p className="max-w-xs text-sm">
+                  {t.status.converting.replace(
+                    "{size}",
+                    DICTIONARY_SIZE_HINT[direction],
+                  )}
+                </p>
               </div>
             ) : (
               <Textarea

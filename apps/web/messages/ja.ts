@@ -1928,7 +1928,9 @@ export const jaMessages: LocaleContent = {
       },
       status: {
         characters: "{count} 文字",
-        converting: "初回変換のため辞書を読み込んでいます…",
+        converting:
+          "辞書（約 {size}）をダウンロードしています。初回以降はキャッシュされるため、待ち時間はありません…",
+        preparing: "辞書を準備中…",
       },
       toolbar: {
         copied: "コピーしました",
