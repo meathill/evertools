@@ -4,6 +4,7 @@ import {
   ASPECT_PRESETS,
   buildCropOutputFilename,
   computeCropPixelRect,
+  computePreviewDisplayWidth,
   cropImageFile,
   getAspectPresetValue,
   getCenteredCrop,
@@ -483,5 +484,92 @@ describe("cropImageFile background", () => {
     });
 
     expect(context.fillRect).not.toHaveBeenCalled();
+  });
+});
+
+describe("computePreviewDisplayWidth", () => {
+  it("容器比写死的 680 窄时不超出可用宽度（选框与导出错位的回归用例）", () => {
+    const width = computePreviewDisplayWidth({
+      availableWidth: 564,
+      naturalHeight: 2820,
+      naturalWidth: 5120,
+      zoom: 1,
+    });
+
+    expect(width).toBeLessThanOrEqual(564);
+    expect(width).toBe(564);
+  });
+
+  it("容器足够宽时受高度约束", () => {
+    const width = computePreviewDisplayWidth({
+      availableWidth: 2000,
+      naturalHeight: 2820,
+      naturalWidth: 5120,
+      zoom: 1,
+    });
+
+    expect(width).toBe(871);
+  });
+
+  it("小图不放大到超过自然宽度", () => {
+    const width = computePreviewDisplayWidth({
+      availableWidth: 564,
+      naturalHeight: 200,
+      naturalWidth: 300,
+      zoom: 1,
+    });
+
+    expect(width).toBe(300);
+  });
+
+  it("低于最小宽度时抬到 120，但不超过可用宽度", () => {
+    expect(
+      computePreviewDisplayWidth({
+        availableWidth: 564,
+        naturalHeight: 40,
+        naturalWidth: 60,
+        zoom: 1,
+      }),
+    ).toBe(120);
+
+    expect(
+      computePreviewDisplayWidth({
+        availableWidth: 80,
+        naturalHeight: 40,
+        naturalWidth: 60,
+        zoom: 1,
+      }),
+    ).toBe(80);
+  });
+
+  it("zoom 线性放大，允许超出可用宽度交给容器滚动", () => {
+    const base = computePreviewDisplayWidth({
+      availableWidth: 564,
+      naturalHeight: 2820,
+      naturalWidth: 5120,
+      zoom: 1,
+    });
+
+    expect(
+      computePreviewDisplayWidth({
+        availableWidth: 564,
+        naturalHeight: 2820,
+        naturalWidth: 5120,
+        zoom: 2,
+      }),
+    ).toBe(base * 2);
+  });
+
+  it("可用宽度为 0 或负数时兜到 1，不返回 NaN", () => {
+    for (const availableWidth of [0, -120]) {
+      const width = computePreviewDisplayWidth({
+        availableWidth,
+        naturalHeight: 2820,
+        naturalWidth: 5120,
+        zoom: 1,
+      });
+
+      expect(width).toBe(1);
+    }
   });
 });

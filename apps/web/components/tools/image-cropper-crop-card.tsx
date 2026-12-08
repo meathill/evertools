@@ -6,7 +6,7 @@ import {
   ZoomInIcon,
   ZoomOutIcon,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactCrop from "react-image-crop";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,10 @@ import { Kbd } from "@/components/ui/kbd";
 import type { ImageCropperController } from "@/hooks/use-image-cropper";
 import { formatBytes } from "@/lib/format";
 import { FILE_INPUT_ACCEPT } from "@/lib/image-converter";
+import {
+  computePreviewDisplayWidth,
+  DEFAULT_PREVIEW_WIDTH,
+} from "@/lib/image-cropper";
 import type { LocaleContent } from "@/messages/types";
 import "react-image-crop/dist/ReactCrop.css";
 
@@ -61,6 +65,8 @@ export function ImageCropperCropCard({
 
   const [widthInput, setWidthInput] = useState<string>("");
   const [heightInput, setHeightInput] = useState<string>("");
+  const [availableWidth, setAvailableWidth] = useState(DEFAULT_PREVIEW_WIDTH);
+  const previewRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (selectionRect) {
@@ -68,6 +74,24 @@ export function ImageCropperCropCard({
       setHeightInput(String(selectionRect.sHeight));
     }
   }, [selectionRect]);
+
+  // 预览容器只在选图后挂载，所以依赖 source 重新测量。
+  useEffect(() => {
+    const container = previewRef.current;
+
+    if (!source || !container) {
+      return;
+    }
+
+    const observer = new ResizeObserver(() => {
+      setAvailableWidth(container.clientWidth);
+    });
+
+    setAvailableWidth(container.clientWidth);
+    observer.observe(container);
+
+    return () => observer.disconnect();
+  }, [source]);
 
   function handleWidthInputChange(e: React.ChangeEvent<HTMLInputElement>) {
     setWidthInput(e.target.value);
@@ -109,11 +133,13 @@ export function ImageCropperCropCard({
     }
   }
 
-  const fitScale = source
-    ? Math.min(1, 480 / source.height, 680 / source.width)
-    : 1;
   const displayWidth = source
-    ? Math.max(120, Math.round(source.width * fitScale * zoom))
+    ? computePreviewDisplayWidth({
+        availableWidth,
+        naturalHeight: source.height,
+        naturalWidth: source.width,
+        zoom,
+      })
     : undefined;
 
   return (
@@ -216,7 +242,7 @@ export function ImageCropperCropCard({
               </div>
 
               <div className="max-h-[540px] w-full overflow-auto rounded-md bg-paper-deep/40 p-4">
-                <div className="flex min-h-full min-w-full items-center justify-center">
+                <div className="flex min-h-full min-w-full" ref={previewRef}>
                   <ReactCrop
                     aspect={aspect ?? undefined}
                     crop={crop ? { ...crop, unit: "%" } : undefined}
@@ -224,6 +250,9 @@ export function ImageCropperCropCard({
                     minWidth={16}
                     onChange={(_, percentCrop) => handleCropChange(percentCrop)}
                     ruleOfThirds
+                    // 库自带 max-width: 100% 会把选框盒子压到容器宽度，而图片被
+                    // child-wrapper 的 overflow: hidden 裁掉，百分比基准就不等于整图。
+                    style={{ flexShrink: 0, margin: "auto", maxWidth: "none" }}
                   >
                     <img
                       alt={content.client.preview.alt.replace(

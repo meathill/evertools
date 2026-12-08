@@ -214,6 +214,35 @@ export function getCenteredCrop(input: {
   };
 }
 
+// 预览区显示尺寸。MAX_PREVIEW_HEIGHT 对应滚动容器 max-h-[540px] 减去 p-4。
+export const MIN_PREVIEW_WIDTH = 120;
+export const MAX_PREVIEW_HEIGHT = 480;
+export const DEFAULT_PREVIEW_WIDTH = 680;
+
+// 预览显示宽度。zoom = 1 时结果必须 <= availableWidth：react-image-crop 的选框
+// 百分比是相对 `.ReactCrop__child-wrapper` 的盒子算的，一旦图片比容器宽，
+// 该盒子会被 `overflow: hidden` 裁掉，导出就会取到用户没看到的区域。
+export function computePreviewDisplayWidth(input: {
+  availableWidth: number;
+  naturalHeight: number;
+  naturalWidth: number;
+  zoom: number;
+}): number {
+  const { availableWidth, naturalHeight, naturalWidth, zoom } = input;
+  const safeWidth = Math.max(1, availableWidth);
+  const fitScale = Math.min(
+    1,
+    MAX_PREVIEW_HEIGHT / naturalHeight,
+    safeWidth / naturalWidth,
+  );
+  const fitWidth = Math.min(
+    safeWidth,
+    Math.max(MIN_PREVIEW_WIDTH, Math.round(naturalWidth * fitScale)),
+  );
+
+  return Math.max(1, Math.round(fitWidth * zoom));
+}
+
 export function buildCropOutputFilename(
   sourceName: string,
   format: OutputFormat,
